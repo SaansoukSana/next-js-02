@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import Post from "./Post";
 import NewPost from "./NewPost";
+import Modal from "./Modal";
 import classes from './PostList.module.css'; 
 
 function PostList() {
@@ -18,10 +19,12 @@ function PostList() {
 
   return (
     <>
-        <NewPost onBodyChange={bodyChangeHandler} onAuthorChange={authorChangeHandler} />
+        <Modal>
+            <NewPost onBodyChange={bodyChangeHandler} onAuthorChange={authorChangeHandler} />
+        </Modal>
         <ul className={classes.posts}>
-            <li><Post author={enteredAuthor} body={enteredBody} /></li>
-            <li><Post author="Saansouk" body="Check out the full course"/></li>
+            <Post author={enteredAuthor} body={enteredBody} />
+            <Post author="Saansouk" body="Check out the full course"/>
         </ul>
     </>
   )
