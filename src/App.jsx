@@ -1,10 +1,9 @@
-import Post from "./components/Post";
+import PostList from "./components/PostList";
 
 function App() {
   return (
     <>
-      <Post author="Sana" body="React.js is awesome!" />
-      <Post author="Saansouk" body="Check out the full course"/>
+      <PostList />
     </>
   );
 }
