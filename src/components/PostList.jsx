@@ -22,9 +22,17 @@ function PostList({ isPosting, onStopPosting }) {
             />
             </Modal>
         )}
+        {posts.length > 0 && (
         <ul className={classes.posts}>
-            <Post author="Saansouk" body="Check out the full course"/>
+            {posts.map((post) => <Post key={post.body} author={post.author} body={post.body} />)}
         </ul>
+        )}
+        {posts.length === 0 && ( 
+            <div style={{textAlign: 'center', color: 'white'}}>
+                <h2>There are no posts yet.</h2>
+                <p>Start adding some!</p>
+            </div>
+        )}
     </>
   )
 }
