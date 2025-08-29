@@ -5,44 +5,23 @@ import NewPost from "./NewPost";
 import Modal from "./Modal";
 import classes from './PostList.module.css'; 
 
-function PostList({ isPosting, onStopPosting }) {
-    const [enteredBody, setEnteredBody] = useState('');
-    const [enteredAuthor, setEnteredAuthor] = useState('');
+function PostList({ isPosting, onStopPosting }) { 
+    const [posts, setPosts] = useState([])
 
-
-    function bodyChangeHandler(event) {
-        setEnteredBody(event.target.value);
+    function addPostHandler(postData) {
+        setPosts([postData, ...posts]);
     }
-
-    function authorChangeHandler(event) {
-        setEnteredAuthor(event.target.value);
-    }
-
-    // let modelContent;
-
-    // if (modalIsVisible) {
-    //     modelContent = 
-    //     <Modal onClose={hideModelHandler}>
-    //         <NewPost 
-    //             onBodyChange={bodyChangeHandler} 
-    //             onAuthorChange={authorChangeHandler} 
-    //         />
-    //     </Modal>
-    // }
-
   return (
     <>
         {isPosting && (
             <Modal onClose={onStopPosting}>
             <NewPost 
-                onBodyChange={bodyChangeHandler} 
-                onAuthorChange={authorChangeHandler} 
                 onCancel={onStopPosting}
+                onAddPost={addPostHandler}
             />
             </Modal>
         )}
         <ul className={classes.posts}>
-            <Post author={enteredAuthor} body={enteredBody} />
             <Post author="Saansouk" body="Check out the full course"/>
         </ul>
     </>
