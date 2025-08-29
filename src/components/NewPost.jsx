@@ -21,7 +21,7 @@ function NewPost({onCancel, onAddPosts}) {
       body: enteredBody,
       author: enteredAuthor
     }
-    console.log(postData);
+    onAddPosts(postData);
     onCancel();
   }
 

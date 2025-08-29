@@ -5,19 +5,20 @@ import NewPost from "./NewPost";
 import Modal from "./Modal";
 import classes from './PostList.module.css'; 
 
-function PostList({ isPosting, onStopPosting }) { 
-    const [posts, setPosts] = useState([])
+function PostList({ isPosting, onStopPosting }) {
+    const [posts, setPosts] = useState([]);
 
     function addPostHandler(postData) {
-        setPosts([postData, ...posts]);
+        setPosts((existingPosts) => [postData, ...existingPosts]);
     }
+        
   return (
     <>
         {isPosting && (
             <Modal onClose={onStopPosting}>
             <NewPost 
                 onCancel={onStopPosting}
-                onAddPost={addPostHandler}
+                onAddPosts={addPostHandler}
             />
             </Modal>
         )}
